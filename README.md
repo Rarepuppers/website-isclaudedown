@@ -1,19 +1,22 @@
-# isclaudeup.com
+# isclaudedown.com
 
-[![Claude status](https://isclaudeup-notifier.snackpackuniverse.workers.dev/badge.svg)](https://isclaudeup.com)
+[![Claude status](https://isclaudeup-notifier.snackpackuniverse.workers.dev/badge.svg)](https://isclaudedown.com)
 
-Live "Is Claude up?" status page for Anthropic's Claude and Claude Code. The
-original of the pair; [website-iscodexup](../website-iscodexup) is the fork.
+This site asks whether Claude is **down**. Preserve the inverted verdicts
+in `config.js` when syncing with [Claude Up](https://isclaudeup.com). An
+operational service answers **NO**, a disruption can show **KINDA**, and
+an outage answers **YES**. Keep the analytics tag and referral source
+specific to this domain. See the [original search experiment](docs/archive/2026-08/TEST.md).
 
 The badge above is live: it is the same endpoint anyone can embed, rendering the
-current status right now. [Grab it for your own README →](https://isclaudeup.com/badge.html)
+current status right now. [Grab it for your own README →](https://isclaudedown.com/badge.html)
 
 - **Status source:** Anthropic Statuspage — `https://status.claude.com/api/v2/summary.json`
 - **Runtime config:** `config.js` (product, status URL, copy, quotes, components, art)
 - **Static content:** `index.html`, `history.html`, `guides.html`, `badge.html`, `sponsor.html`, `privacy.html`
 - **Claude Code status:** `claude-code-status.html` — tracks the Claude Code component on its own
 - **Guides:** `claude-rate-limits.html`, `claude-code-not-working.html`, `anthropic-status-vs-claude-status.html`
-- **Recovery notifier + badge endpoints:** `notifier/` (Cloudflare Worker — see `notifier/README.md`)
+- Both Claude domains share the [Claude Up notifier](https://github.com/Rarepuppers/website-isclaudeup/tree/main/notifier), badge and recovery list.
 
 Not affiliated with, endorsed by, or sponsored by Anthropic.
 
@@ -28,7 +31,7 @@ Three endpoints, all served by the notifier Worker, all free and uncredentialed:
 | `/badge.json` | [Shields](https://shields.io) endpoint, so it matches your other badges |
 
 ```markdown
-[![Claude status](https://isclaudeup-notifier.snackpackuniverse.workers.dev/badge.svg)](https://isclaudeup.com)
+[![Claude status](https://isclaudeup-notifier.snackpackuniverse.workers.dev/badge.svg)](https://isclaudedown.com)
 ```
 
 States are **operational**, **degraded**, **major outage** and **outage**. If the
@@ -37,11 +40,8 @@ Cached for 60 seconds.
 
 ## Why Claude Code has its own page
 
-Anthropic publishes six components — claude.ai, Claude API, Claude Console,
-Claude Code, Claude Cowork and Claude for Government — and they fail
-independently. A headline "All Systems Operational" banner averages all six, so
-Claude Code can be broken while the banner stays green. `claude-code-status.html`
-reads the feed and reports that one component on its own.
+Claude Code can fail while other Claude services remain operational.
+`claude-code-status.html` reports that component separately.
 
 The homepage verdict is scoped to claude.ai, Console, API and Claude Code. A
 Cowork-only or Government-only incident therefore does not report ordinary
@@ -57,11 +57,10 @@ inline script, and `scopeComponents()` in `script.js` for the same principle.
 The site is fully static. From the monorepo root:
 
 ```bash
-npx -y http-server website-isclaudeup -p 4180 -c-1
+npx -y http-server website-isclaudedown -p 4182 -c-1
 ```
 
-Then open http://localhost:4180. (There is also an `isclaudeup` entry in
-`.claude/launch.json`.)
+Then open http://localhost:4182.
 
 ## Page chrome is generated
 
